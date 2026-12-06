@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "on_private_profile_copy": true,
+  "repeat_idempotent": true,
+  "calibration_preserved": true,
+  "other_controls_preserved": true,
+  "running_game_refused": true
+}

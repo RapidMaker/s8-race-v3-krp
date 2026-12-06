@@ -1,0 +1,96 @@
+sun_position
+{
+ x = -40
+ y = 85
+ z = -35
+}
+clear
+{
+ambient
+{
+ red = 0.65
+ green = 0.65
+ blue = 0.68
+}
+sun_color
+{
+ red = 0.25
+ green = 0.25
+ blue = 0.25
+}
+fog
+{
+ density = 0
+ red = 0.15
+ green = 0.17
+ blue = 0.19
+}
+ sky = sky_clear.edf
+ sky_rot = 0
+sky_color
+{
+ red = 0.15
+ green = 0.17
+ blue = 0.19
+}
+}
+cloudy
+{
+ambient
+{
+ red = 0.65
+ green = 0.65
+ blue = 0.68
+}
+sun_color
+{
+ red = 0.25
+ green = 0.25
+ blue = 0.25
+}
+fog
+{
+ density = 0
+ red = 0.15
+ green = 0.17
+ blue = 0.19
+}
+ sky = sky_cloudy.edf
+ sky_rot = 0
+sky_color
+{
+ red = 0.15
+ green = 0.17
+ blue = 0.19
+}
+}
+rainy
+{
+ambient
+{
+ red = 0.65
+ green = 0.65
+ blue = 0.68
+}
+sun_color
+{
+ red = 0.25
+ green = 0.25
+ blue = 0.25
+}
+fog
+{
+ density = 0
+ red = 0.15
+ green = 0.17
+ blue = 0.19
+}
+ sky = sky_rainy.edf
+ sky_rot = 0
+sky_color
+{
+ red = 0.15
+ green = 0.17
+ blue = 0.19
+}
+}

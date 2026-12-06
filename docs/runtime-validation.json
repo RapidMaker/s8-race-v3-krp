@@ -1,0 +1,17 @@
+{
+  "environment": "KRP via Proton Experimental, MOZA R5",
+  "baseline_delivered": true,
+  "boost_delivered": true,
+  "real_game_samples": 30,
+  "baseline_full_pedal_actual_permille": [
+    774,
+    827
+  ],
+  "boost_full_pedal_actual_permille": 1000,
+  "observed_boost_remaining_ms": [
+    4760,
+    4250
+  ],
+  "user_accepted_normal_throttle_behaviour": true,
+  "note": "No dynamometer measurement. Lap-reset separately tested via callbacks; not observed in this short game capture."
+}

@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "environment": "linux",
+  "temporary_install_only": true,
+  "built_from_own_game_archives": true,
+  "both_engine_curves_match_plugins": true,
+  "installed_files_verified": 69,
+  "repeat_install_verified": true,
+  "rollback_verified": true,
+  "other_controls_and_calibration_preserved": true,
+  "non_utf8_profile_preserved": true,
+  "running_game_refused": true,
+  "total_mass_kg": [
+    268.0,
+    268.0
+  ],
+  "native_windows_install_tested": false
+}

@@ -1,0 +1,160 @@
+type = 0
+finish_line
+{
+ long = 5.000000
+ left = -6
+ right = 6
+}
+speedtrap_line
+{
+ long = 4.000000
+ left = -6
+ right = 6
+}
+split1
+{
+ long = 205.000000
+ left = -6
+ right = 6
+}
+split2
+{
+ long = 405.000000
+ left = -6
+ right = 6
+}
+no_pitlane = 1
+pit_lane
+{
+ numstalls = 1
+ starttype = 0
+start_stall0
+{
+ long = 13
+ lat = 0
+ angle = 0
+}
+stop_stall0
+{
+ long = 13
+ lat = 0
+}
+}
+starting_grid
+{
+ numstalls = 1
+ type = 0
+ numstallsperrow = 1
+ distfromstartline = 3
+ lanespacing = 2
+ rowspacing = 4
+ difflat = 0
+ lanewidth = 2
+ latshift = 0
+ side = 0
+stall0
+{
+ long = 2
+ lat = 0
+ angle = 0
+}
+}
+corridor0 = -1.75
+corridor1 = 1.75
+num_checkpoints = 12
+checkpoint0
+{
+ long = 30.000000
+ left = -7
+ right = 7
+ penalty = 5
+ start = 0
+}
+checkpoint1
+{
+ long = 79.605768
+ left = -7
+ right = 7
+ penalty = 5
+ start = 0
+}
+checkpoint2
+{
+ long = 129.211537
+ left = -7
+ right = 7
+ penalty = 5
+ start = 0
+}
+checkpoint3
+{
+ long = 178.817305
+ left = -7
+ right = 7
+ penalty = 5
+ start = 0
+}
+checkpoint4
+{
+ long = 228.423074
+ left = -7
+ right = 7
+ penalty = 5
+ start = 0
+}
+checkpoint5
+{
+ long = 278.028842
+ left = -7
+ right = 7
+ penalty = 5
+ start = 0
+}
+checkpoint6
+{
+ long = 327.634610
+ left = -7
+ right = 7
+ penalty = 5
+ start = 0
+}
+checkpoint7
+{
+ long = 377.240379
+ left = -7
+ right = 7
+ penalty = 5
+ start = 0
+}
+checkpoint8
+{
+ long = 426.846147
+ left = -7
+ right = 7
+ penalty = 5
+ start = 0
+}
+checkpoint9
+{
+ long = 476.451915
+ left = -7
+ right = 7
+ penalty = 5
+ start = 0
+}
+checkpoint10
+{
+ long = 526.057684
+ left = -7
+ right = 7
+ penalty = 5
+ start = 0
+}
+checkpoint11
+{
+ long = 575.663452
+ left = -7
+ right = 7
+ penalty = 5
+ start = 0
+}

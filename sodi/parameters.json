@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "kart_id": "s8_sodi_rsx2",
+  "engine_id": "s8_rsx2_10cv",
+  "name": "SODI RSX2 - S8 Senior 10KM",
+  "power_w": 7354.9875,
+  "kart_mass_kg": 186.0,
+  "driver_mass_kg": 82.0,
+  "speed_reference_kmh": 60.0,
+  "torque_ceiling_nm": 42.0,
+  "front_sprocket": 18,
+  "rear_sprocket": 64,
+  "rear_tyre_radius_m": 0.14,
+  "dimensions_m": [
+    1.865,
+    1.35,
+    0.63
+  ],
+  "rollbar_heights_m": [
+    0.89,
+    1.04
+  ],
+  "s8_battery_ah": 42,
+  "boost_enabled": false,
+  "provenance": {
+    "power_w": "S8 Senior: 10 KM metrycznych; 1 KM = 735.49875 W. Przyjeto moc mechaniczna silnika, nie moc na kolach.",
+    "kart_mass_kg": "SODIKART RSX2: 186 kg z bateriami litowymi, bez kierowcy; potwierdzone takze licznikiem S8.",
+    "driver_mass_kg": "82 kg to domyslny profil treningowy. Instalator przyjmuje --driver-mass; nie jest to pomiar masy nowego uzytkownika.",
+    "speed_reference_kmh": "S8: 60 km/h w data-to-value animowanego licznika. Nie potwierdza ustawienia ogranicznika podczas konkretnego przejazdu. Odwzorowane ogranicznikiem RPM i nominalnym promieniem opony.",
+    "torque_ceiling_nm": "ERKC publikuje 42 Nm dla swojej floty RSX2. NIE jest to pomiar S8. Staly moment do ograniczenia mocy to zalozenie modelu, pelna krzywa nie jest opublikowana.",
+    "gearing_and_tyres": "18/64 oraz promien 0.14 m odziedziczone z Rx eKart KRP, nie zmierzone na SODI.",
+    "dimensions_m": "Dane SODIKART. Zapisane jako dokumentacja; geometria/kolizje/wyglad bazowego Rx eKart nie stanowia repliki tych wymiarow.",
+    "s8_battery_ah": "S8: 42 Ah. Zachowano parametry BatteryPack bazy KRP (2 x 1.25) poniewaz jednostka konfiguracji i napiecie baterii S8 nie zostaly zweryfikowane. Nie wpisywano amperogodzin do nieznanego pola energii.",
+    "boost_enabled": "Ten profil pozostaje bazowym Seniorem 10 KM. Osobny wariant RSX+ opisano w boost/README.md: pluginy DLO/DLI, potwierdzone przez S8 5 s/okrazenie, ten sam ogranicznik; +30% mocy jest zalozeniem, nie pomiarem.",
+    "chassis": "Baza KRP s_kf-c/sk_e/fs250; rozstaw osi 1.04 m, hamulce, opony, opory, zawieszenie/ugiecie i rozklad masy pozostaja przyblizeniem.",
+    "lift_off": "Krzywa hamowania silnikiem z r_edrive zachowana jako niezweryfikowana baza; nie jest zmierzonym toczeniem SODI.",
+    "battery_and_temperature": "Model zuzycia baterii i temperatury pozostaje bazowy; nie skalibrowano zasiegu ani cieplnego ograniczenia mocy S8."
+  }
+}

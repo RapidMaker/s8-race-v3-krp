@@ -1,0 +1,8 @@
+{
+  "max_normal_torque_error_nm": 2.800497611588071e-08,
+  "normal_throttle_test_points": 2430,
+  "split_budget_release_pause_depletion_lap_reset_duplicate_and_out_of_order_lap": "passed",
+  "backwards_time_no_recharge": "passed",
+  "unchanged_other_karts": "passed",
+  "tested_in_running_KRP": false
+}

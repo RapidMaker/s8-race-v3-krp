@@ -1,0 +1,10 @@
+# Preserve release hashes on every platform, including Windows clones.
+* -text
+*.map binary
+*.trp binary
+*.tl binary
+*.edf binary
+*.tga binary
+*.png binary
+*.dlo binary
+*.dli binary

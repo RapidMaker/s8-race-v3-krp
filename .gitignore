@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+dist/
+runtime-check.json
+moza-rotation.json
+s8-installation.json
+.s8-backups/
+generated-mods/
+*.log

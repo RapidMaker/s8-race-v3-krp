@@ -1,0 +1,17 @@
+{
+  "kart_id": "s8_sodi_rsx2_plus",
+  "engine_id": "s8_rsx2_boost",
+  "name": "SODI RSX2 - S8 RSX+ BOOST",
+  "gain": 0.3,
+  "seconds_per_lap": 5.0,
+  "same_rpm_limiter": true,
+  "source": "dinput",
+  "gain_provenance": "Robocze +30% momentu i mocy, zachowane jako zalozenie z modelu S8. S8 nie publikuje liczbowego przyrostu.",
+  "duration_provenance": "S8 Race: 5 s na okrazenie, przytrzymanie prawego przycisku; https://s8race.pl/%E2%9A%A1-boost-extra-moc-%E2%9A%A1/",
+  "speed_provenance": "Piotr: boost nie zmienia predkosci maksymalnej. Ten sam ogranicznik4042RPM i przelozenie18/64 w obu trybach.",
+  "wheel_device": "Gudsen MOZA R5 Base",
+  "wheel_axis": 2,
+  "wheel_button": 0,
+  "boost_control": "A",
+  "boost_control_user_confirmed": true
+}

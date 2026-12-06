@@ -1,0 +1,27 @@
+numcamset = 2
+camset0
+{
+ name = Stanowisko
+ surface = 1
+ numcameras = 1
+ camera0
+ {
+ type = 1
+ pos = 6, 5, -4
+ fov = 70
+ rot = 26.565, 48.19
+ }
+}
+camset1
+{
+ name = Przeglad
+ surface = 0
+ numcameras = 1
+ camera0
+ {
+ type = 1
+ pos = 64, 45, -25
+ fov = 110
+ rot = 0, 48.36
+ }
+}
