@@ -1,0 +1,86 @@
+{
+  "run_url": "https://github.com/RapidMaker/s8-race-v3-krp/actions/runs/47699931483",
+  "tested_commit": "77e8c934a5a6b9f7098d7f00ebc1bd6e25ef8034",
+  "results": {
+    "windows-windows-2022-python-3.10/windows-installer.json": {
+      "passed": true,
+      "environment": "win32",
+      "temporary_install_only": true,
+      "built_from_own_game_archives": false,
+      "both_engine_curves_match_plugins": true,
+      "installed_files_verified": 55,
+      "repeat_install_verified": true,
+      "rollback_verified": true,
+      "other_controls_and_calibration_preserved": true,
+      "non_utf8_profile_preserved": true,
+      "running_game_refused": true,
+      "total_mass_kg": [
+        268.0,
+        268.0
+      ],
+      "native_windows_install_tested": true,
+      "synthetic_format_fixtures": true,
+      "actual_krp_gameplay": false,
+      "registry_steam_library_onedrive": true,
+      "unicode_cli_paths": true,
+      "custom_mods_folder": true,
+      "real_process_guard": true,
+      "dry_run_unchanged": true,
+      "rollback_on_locked_dll": true,
+      "python": "3.10.11"
+    },
+    "windows-windows-2022-python-3.10/windows-plugins.json": {
+      "passed": true,
+      "native_windows": true,
+      "python": "3.10.11",
+      "unicode_ini_and_csv": true,
+      "dinput_xinput_keyboard_configuration": true,
+      "shipped_dlls_loaded": true,
+      "throttle_and_bypass_detection": true,
+      "five_lap_resets_pause_depletion_duplicates": true,
+      "physical_wheel_tested": false,
+      "krp_gameplay_tested": false
+    },
+    "windows-windows-2025-python-3.13/windows-installer.json": {
+      "passed": true,
+      "environment": "win32",
+      "temporary_install_only": true,
+      "built_from_own_game_archives": false,
+      "both_engine_curves_match_plugins": true,
+      "installed_files_verified": 55,
+      "repeat_install_verified": true,
+      "rollback_verified": true,
+      "other_controls_and_calibration_preserved": true,
+      "non_utf8_profile_preserved": true,
+      "running_game_refused": true,
+      "total_mass_kg": [
+        268.0,
+        268.0
+      ],
+      "native_windows_install_tested": true,
+      "synthetic_format_fixtures": true,
+      "actual_krp_gameplay": false,
+      "registry_steam_library_onedrive": true,
+      "unicode_cli_paths": true,
+      "custom_mods_folder": true,
+      "real_process_guard": true,
+      "dry_run_unchanged": true,
+      "rollback_on_locked_dll": true,
+      "python": "3.13.17"
+    },
+    "windows-windows-2025-python-3.13/windows-plugins.json": {
+      "passed": true,
+      "native_windows": true,
+      "python": "3.13.17",
+      "unicode_ini_and_csv": true,
+      "dinput_xinput_keyboard_configuration": true,
+      "shipped_dlls_loaded": true,
+      "throttle_and_bypass_detection": true,
+      "five_lap_resets_pause_depletion_duplicates": true,
+      "physical_wheel_tested": false,
+      "krp_gameplay_tested": false
+    }
+  },
+  "actual_windows_krp_gameplay": false,
+  "physical_moza_r5": false
+}

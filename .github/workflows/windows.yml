@@ -2,7 +2,7 @@ name: Windows installer and boost
 on:
   workflow_dispatch:
   push:
-    branches: [codex/windows-validation, codex/public-release]
+    branches: [codex/public-release]
     paths:
       - '**.py'
       - 'sodi/**'

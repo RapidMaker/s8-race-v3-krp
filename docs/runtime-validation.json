@@ -13,5 +13,6 @@
     4250
   ],
   "user_accepted_normal_throttle_behaviour": true,
-  "note": "No dynamometer measurement. Lap-reset separately tested via callbacks; not observed in this short game capture."
+  "note": "No dynamometer measurement. Lap-reset separately tested via callbacks; not observed in this short game capture.",
+  "tested_release": "v1.0.0"
 }

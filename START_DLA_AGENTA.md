@@ -4,7 +4,7 @@ Zainstaluj tor z tej paczki we własnej instalacji Kart Racing Pro. Pełny zesta
 
 Dla **samego toru** zastosuj TRACK_INSTALL.md: sprawdź sumy, zachowaj kopię wcześniejszego toru, skopiuj wyłącznie s8_race_v3, nie zmieniaj profilu/kontrolera. Python nie jest potrzebny.
 
-Dla **pełnego zestawu**:
+Dla **pełnego zestawu** (na Windows najpierw przeczytaj również WINDOWS.md):
 
 1. Ustal system, folder gry, aktywny profil KRP, Python 3.10+ i sposób podłączenia pedałów. Użyj dostępnego kontekstu i wykrywania w instalatorze. Jeśli profilów jest kilka, ustal używany; nie nadpisuj wszystkich. Masa domyślna to 82 kg, a nie pomiar odbiorcy; ewentualnie zapytaj o jego masę i zastosuj `--driver-mass`.
 2. Odczytaj `SHA256.json` i uruchom `install_s8.py --dry-run` z właściwymi ścieżkami. Nie modyfikuj parametrów krzywych, aby ominąć niezgodność sum silnika z pluginem. Zasoby KRP muszą pochodzić z lokalnej gry. Paczka nie wymaga pobierania modeli od osób trzecich.
@@ -15,4 +15,4 @@ Dla **pełnego zestawu**:
 
 Gotowe oznacza: pliki zweryfikowane, tor i gokart wybrane, zakres gry i sprzętu dopasowany, gaz i boost potwierdzone u odbiorcy. Wyraźnie oddziel wykonane kontrole od czynności wymagających próby. Nie otwieraj poczty, nie kopiuj profili innych osób ani nie wysyłaj plików. Nie instaluj aplikacji analitycznej/serwera WWW: ta paczka dotyczy KRP.
 
-Win64 DLL były sprawdzone w KRP przez Proton Experimental; natywny Windows nie był dostępny do testu. +30% boosta, dokładna krzywa, opony, rozkład masy i część geometrii są przybliżeniami. Zachowaj te ograniczenia w opisie.
+Win64 DLL były sprawdzone w KRP przez Proton Experimental. Instalator na syntetycznych plikach oraz callbacki rzeczywistych DLL sprawdzono natywnie na Windows Server2022/2025 (docs/windows-validation.json). Nie potwierdzono przejazdu i fizycznej MOZA na Windows10/11; wykonaj próbę u odbiorcy. +30% boosta, dokładna krzywa, opony, rozkład masy i część geometrii są przybliżeniami. Zachowaj te ograniczenia w opisie.

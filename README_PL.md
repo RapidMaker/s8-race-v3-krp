@@ -55,7 +55,7 @@ Układ domyślny: `source=dinput`, VID/PID `346e:0004`, gaz Z/oś 2, A/przycisk 
 
 ## Co jest potwierdzone, a co przybliżone
 
-U autora potwierdzono w działającej grze: zwykły gaz przechodzi przez regulator bazowej krzywej, A włącza pełną krzywą boosta i zużywa pulę. Po poprawce użytkownik zaakceptował zachowanie gokarta. Test callbacków potwierdził 5 s i reset kolejnych okrążeń. Instalator oraz rollback sprawdzono na odrębnych folderach pod Linuxem. **Instalacja na natywnym Windows wymaga próby u odbiorcy**; dostarczone pluginy są Win64, u autora działają przez Proton Experimental.
+U autora potwierdzono w działającej grze: zwykły gaz przechodzi przez regulator bazowej krzywej, A włącza pełną krzywą boosta i zużywa pulę. Po poprawce użytkownik zaakceptował zachowanie gokarta. Test callbacków potwierdził 5 s i reset kolejnych okrążeń. Instalator oraz rollback sprawdzono na odrębnych folderach pod Linuxem. **Instalator i callbacki pluginów sprawdzono również na natywnym Windows Server2022/2025**: ścieżkiUnicode, bibliotekiSteam/OneDrive, cofanie zmian po błędzie, blokada zajętegoDLL i logika boosta. [Raport Windows](docs/windows-validation.json). Pliki gry w teście instalatora są syntetyczne; przejazd w KRP i fizyczne urządzenia na Windows10/11 wymagają próby odbiorcy. [Instrukcja Windows/Codex](WINDOWS.md).
 
 10 KM i dane floty: [S8 Race](https://s8race.pl/gokarty/). 186 kg gokarta i wymiary RSX2: [SODIKART](https://www.sodikart.com/en-gb/karts/rental/rsx2-43.html). 5 s boosta na okrążenie: [opis S8](https://s8race.pl/%E2%9A%A1-boost-extra-moc-%E2%9A%A1/). **Przyrost +30%, czyli 13 KM, jest założeniem**, nie opublikowanym pomiarem S8. Ogranicznik pozostaje 4042 RPM, nominalnie około 60 km/h; boost go nie zmienia.
 

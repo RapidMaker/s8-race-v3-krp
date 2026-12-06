@@ -121,6 +121,8 @@ def select_paths(args):
     if args.mods_dir:
         mods = args.mods_dir.expanduser().resolve()
     elif external:
+        if sys.platform != 'win32' and re.match(r'^[A-Za-z]:[\\/]', external):
+            raise ValueError('core.ini uzywa sciezki Windows; pod Protonem podaj --mods-dir w formacie Linux.')
         mods = Path(os.path.expandvars(external)).expanduser()
         # Relative paths in KRP configuration are relative to the game directory.
         mods = (mods if mods.is_absolute() else game/mods).resolve()

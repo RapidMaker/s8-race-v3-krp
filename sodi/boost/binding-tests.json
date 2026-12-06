@@ -1,6 +1,6 @@
 {
   "passed": true,
-  "environment": "Proton Experimental, KRP prefix, standalone test process",
+  "environment": "Proton 11 isolated test prefix, standalone callback harness; native Windows reports in docs/windows-validation.json",
   "checks": [
     "virtual throttle telemetry matches",
     "physical throttle bypass detected",
@@ -10,8 +10,8 @@
   ],
   "output": "PASS: Win64 DLO/DLI callbacks, timer, pause, five lap resets, invalid lap, duplicate lap, throttle",
   "dll_sha256": {
-    "s8_boost64.dlo": "a01a118c3b7d8531e42858d8cd1e98543623408903d84569cf8a83413f55c9a0",
-    "s8_boost64.dli": "16bd7491cc4cf1c7531d2f094de1fd1e70ae5b1b2bf300de1e5bdd9727eb40b5"
+    "s8_boost64.dlo": "e70f8ccde16965bde5865ecc2affb51ce97d83d3e49a80222a3fece18082c7d5",
+    "s8_boost64.dli": "959759dd6ab4e07fe8552c2565d1ec009034df268d1f696bfb5d6aa31893e763"
   },
   "in_game_driving_tested": false
 }

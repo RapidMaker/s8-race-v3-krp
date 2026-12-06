@@ -21,4 +21,4 @@ Sprawdzone 6 grudnia 2026 r. Linki wskazują źródła danych, nie poparcie ani 
 - Ten sam limiter w obu trybach odwzorowuje relację z jazdy, że boost nie zmienia prędkości maksymalnej; nie jest niezależnym pomiarem sterownika S8.
 - Render w README pokazuje model źródłowy, nie rzeczywisty obiekt ani przejazd w silniku gry. Publiczna paczka nie zawiera referencyjnych filmów i zdjęć innych kierowców.
 
-Raporty `installer-tests.json` i `runtime-validation.json` opisują wykonane kontrole. Natywny Windows i multiplayer pozostają nieweryfikowane.
+Raporty `installer-tests.json` i `runtime-validation.json` opisują wykonane kontrole. Raport windows-validation.json dokumentuje natywne testy instalatora na syntetycznych plikach oraz callbacków DLL (WindowsServer2022/2025). Przejazd w KRP z fizyczną MOZA na Windows10/11 oraz multiplayer pozostają nieweryfikowane.

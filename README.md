@@ -4,7 +4,7 @@
 
 Nieoficjalna rekonstrukcja treningowa toru S8 Race do **Kart Racing Pro**, przygotowana na podstawie planu, materiałów referencyjnych i uwag kierowcy. Możesz pobrać sam tor albo zestaw z gokartem, boostem i konfiguracją MOZA R5. Projekt nie jest oficjalnym produktem S8 Race, SODIKART ani PiBoSo.
 
-**[Pobierz najnowsze wydanie](https://github.com/RapidMaker/s8-race-v3-krp/releases/latest)** · [Instrukcja dla agentów AI](START_DLA_AGENTA.md) · [Szczegóły instalacji](README_PL.md)
+**[Pobierz najnowsze wydanie](https://github.com/RapidMaker/s8-race-v3-krp/releases/latest)** · [Instrukcja dla agentów AI](START_DLA_AGENTA.md) · [Instalacja Windows](WINDOWS.md) · [Szczegóły instalacji](README_PL.md)
 
 ![Podgląd modelu hali i toru](docs/track-preview.png)
 
@@ -56,8 +56,8 @@ W [Releases](https://github.com/RapidMaker/s8-race-v3-krp/releases/latest) znajd
 
 | Plik | Dla kogo? |
 |---|---|
-| **S8_Race_V3_Track_v1.0.0.zip** | Sam tor; dowolny kontroler i gokart, bez zmiany sterowania |
-| **S8_Race_V3_SODI_MOZA_v1.0.0.zip** | Tor + oba gokarty + boost + instalator dla MOZA R5 |
+| **S8_Race_V3_Track_v1.0.1.zip** | Sam tor; dowolny kontroler i gokart, bez zmiany sterowania |
+| **S8_Race_V3_SODI_MOZA_v1.0.1.zip** | Tor + oba gokarty + boost + instalator dla MOZA R5 |
 | **SHA256SUMS.txt** | Sumy kontrolne obu paczek |
 
 Potrzebujesz własnej gry **Kart Racing Pro 64-bit**. Gra, licencja, seryjne modele i dźwięki PiBoSo nie są dołączone. Zestaw SODI buduje gokarty z zasobów Twojej lokalnej instalacji.
@@ -93,9 +93,9 @@ Gaz ma być przypisany do **S8 Boost Throttle**, co robi instalator. Bez tego mo
 
 ## Co sprawdzono?
 
-Tor i RSX+ były używane w KRP przez **Proton Experimental na Linuxie z MOZA R5**. Telemetria potwierdziła gaz bazowy oraz pełny boost po A; po korekcie przypisania użytkownik zaakceptował zachowanie. Test callbacków sprawdził pulę i reset kolejnych okrążeń. Instalacja na kopii profilu, zachowanie sterowania, ponowna instalacja i rollback po wymuszonym błędzie przeszły. [Raport instalatora](docs/installer-tests.json) · [Kontrola telemetrii](docs/runtime-validation.json).
+Tor i RSX+ z wydania v1.0.0 były używane w KRP przez **Proton Experimental na Linuxie z MOZA R5**. Telemetria potwierdziła gaz bazowy oraz pełny boost po A; po korekcie przypisania użytkownik zaakceptował zachowanie. Test callbacków sprawdził pulę i reset kolejnych okrążeń. Instalacja na kopii profilu, zachowanie sterowania, ponowna instalacja i rollback po wymuszonym błędzie przeszły. [Raport instalatora](docs/installer-tests.json) · [Kontrola telemetrii](docs/runtime-validation.json).
 
-Pluginy są Win64, ale **natywny Windows nie był jeszcze testowany**. Po instalacji sprawdź działanie u siebie; nie traktuj komunikatu o poprawnym kopiowaniu jako testu jazdy. Zgłaszając błąd w [Issues](https://github.com/RapidMaker/s8-race-v3-krp/issues), podaj system, wersję gry i kontroler; usuń prywatne ścieżki z logów.
+**Natywny Windows: instalator i callbacki obu DLL przeszły testy na Windows Server 2022/Python3.10 i Windows Server 2025/Python3.13.** Sprawdzono polskie znaki w ścieżkach, odczyt konfiguracji, biblioteki Steam, przekierowane Dokumenty/OneDrive, kopie/rollback, blokadę działającej gry i zajętego DLL oraz gaz i budżet boosta. [Raport](docs/windows-validation.json) · [Przebieg testów](https://github.com/RapidMaker/s8-race-v3-krp/actions/runs/47699931483). Testy instalatora używają syntetycznych plików formatu, a DLL działają przez wywołania API; **nie obejmują przejazdu w KRP ani fizycznej MOZA na Windows10/11**. Po instalacji potwierdź jazdę i wejścia u siebie. Zgłaszając błąd w [Issues](https://github.com/RapidMaker/s8-race-v3-krp/issues), podaj system, wersję gry i kontroler; usuń prywatne ścieżki z logów.
 
 ## English quick start
 
@@ -103,7 +103,7 @@ Unofficial **S8 Race V3** training track for **Kart Racing Pro**, based on the r
 
 Download the **track-only ZIP** from [Releases](https://github.com/RapidMaker/s8-race-v3-krp/releases/latest). With KRP closed, copy `tracks/s8_race_v3` into your KRP documents `mods/tracks/` directory. Select **S8 Race V3 - Nadarzyn, Poland** in Testing. Any controller can be used for the track itself.
 
-The optional full package adds an approximate SODI RSX2 training profile: **186 kg kart + 82 kg default driver, 10 metric hp normally, assumed 13 metric hp during a 5-second-per-lap boost**. The limiter is unchanged. The installer targets **MOZA R5**, throttle Z, hold **A**, total wheel rotation 180°. Python 3.10+ and your own game assets are required. Follow [START_DLA_AGENTA.md](START_DLA_AGENTA.md) with an AI agent, or [README_PL.md](README_PL.md) for detailed installation. Tested through Proton; native Windows validation is pending.
+The optional full package adds an approximate SODI RSX2 training profile: **186 kg kart + 82 kg default driver, 10 metric hp normally, assumed 13 metric hp during a 5-second-per-lap boost**. The limiter is unchanged. The installer targets **MOZA R5**, throttle Z, hold **A**, total wheel rotation 180°. Python 3.10+ and your own game assets are required. Follow [START_DLA_AGENTA.md](START_DLA_AGENTA.md) with an AI agent, or [README_PL.md](README_PL.md) for detailed installation. Installer and DLL callback tests pass on native Windows Server2022/2025; actual Windows10/11 gameplay and a physical wheel remain untested. [Windows guide](WINDOWS.md).
 
 ## Informacje o projekcie
 

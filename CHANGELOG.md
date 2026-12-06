@@ -1,5 +1,14 @@
 # Historia wydań
 
+## v1.0.1 — 2026-12-06
+
+- Natywne testy instalatora i DLL na WindowsServer2022/Python3.10 oraz WindowsServer2025/Python3.13.
+- Ścieżki Unicode w odczycie INI i zapisie diagnostyki pluginów; brak cichego przełączenia na klawiaturę przez znaki spoza strony kodowej Windows.
+- Odczyt niestandardowego katalogu modów z core.ini, poprawny odczyt listy procesów i wyjścieUTF8 dla agentów.
+- Test realnej blokady DLL w Windows, zachowania kalibracji, rollbacku i wykrywania uruchomionego kart.exe.
+- WINDOWS.md: instrukcja Codexa, PowerShell, Python, PitHouse i test gazu/A u odbiorcy.
+- Moc, masa, geometria toru i budżet boosta zachowane. Przejazd w KRP z fizyczną MOZA na Windows10/11 nadal wymaga potwierdzenia.
+
 ## v1.0.0 — 2026-12-06
 
 Pierwsze publiczne wydanie S8 Race V3 do Kart Racing Pro.

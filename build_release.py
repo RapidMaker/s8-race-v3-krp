@@ -8,7 +8,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parent
 VERSION = 'v1.0.1'
 TOP_FILES = (
-    'README.md', 'README_PL.md', 'TRACK_INSTALL.md', 'START_DLA_AGENTA.md',
+    'README.md', 'README_PL.md', 'WINDOWS.md', 'TRACK_INSTALL.md', 'START_DLA_AGENTA.md',
     'START_DLA_CODEXA.md', 'AGENTS.md', 'NOTICE.md', 'CHANGELOG.md',
     'install_s8.py', 'check_boost.py', 'test_installer.py', 'build_release.py',
     '.gitignore', '.gitattributes',
