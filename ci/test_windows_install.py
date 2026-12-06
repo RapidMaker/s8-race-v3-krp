@@ -1,5 +1,6 @@
 """Native Windows installer test with synthetic assets; never runs a real game."""
 import argparse
+import ctypes
 import json
 import os
 from pathlib import Path
@@ -80,12 +81,31 @@ def main():
         (game/'core.ini').write_text('[mods]\nfolder='+str(custom)+'\n', encoding='utf-8')
         subprocess.run(base, env=env, capture_output=True, check=True)
         report = json.loads((profile.parent.parent/'s8-installation.json').read_text(encoding='utf-8'))
-        assert Path(report['mods']) == custom
+        assert Path(report['mods']).samefile(custom), (report['mods'], str(custom))
         assert (custom/'tracks/s8_race_v3/s8_race_v3.map').is_file()
         assert (custom/'karts/s8_sodi_rsx2_plus/s8_sodi_rsx2_plus.cfg').is_file()
         assert (game/'plugins/s8_boost64.dlo').is_file()
         assert (profile/'calib.txt').read_bytes() == before['calib.txt']
         assert archive_hashes == {p.name:installer.digest(p) for p in game.glob('*.pkz')}
+        # Windows denies renaming a DLL opened without FILE_SHARE_DELETE.
+        # Verify that earlier directory replacements are rolled back in that case.
+        track_ini = custom/'tracks/s8_race_v3/s8_race_v3.ini'
+        track_ini.write_bytes(track_ini.read_bytes()+b'; rollback sentinel\r\n')
+        targets = {entry['target']: installer.contents(Path(entry['target'])) for entry in report['installed']}
+        kernel = ctypes.WinDLL('kernel32', use_last_error=True)
+        open_file = kernel.CreateFileW
+        open_file.argtypes = [ctypes.c_wchar_p, ctypes.c_uint32, ctypes.c_uint32, ctypes.c_void_p,
+                              ctypes.c_uint32, ctypes.c_uint32, ctypes.c_void_p]
+        open_file.restype = ctypes.c_void_p
+        close = kernel.CloseHandle; close.argtypes = [ctypes.c_void_p]; close.restype = ctypes.c_int
+        handle = open_file(str(game/'plugins/s8_boost64.dlo'), 0x80000000, 1, None, 3, 0x80, None)
+        assert handle not in (None, ctypes.c_void_p(-1).value)
+        try:
+            locked = subprocess.run(base, capture_output=True)
+            assert locked.returncode != 0, 'Installer overwrote a locked DLL'
+            assert targets == {name: installer.contents(Path(name)) for name in targets}
+        finally:
+            close(handle)
         # A real process named kart.exe must block writes. It is our copied Python, not the game.
         executable = root/'kart.exe'; shutil.copy2(sys.executable, executable)
         process_env = dict(os.environ, PYTHONHOME=sys.base_prefix,
@@ -106,6 +126,7 @@ def main():
                        synthetic_format_fixtures=True, actual_krp_gameplay=False,
                        registry_steam_library_onedrive=True, unicode_cli_paths=True,
                        custom_mods_folder=True, real_process_guard=True, dry_run_unchanged=True,
+                       rollback_on_locked_dll=True,
                        python=sys.version.split()[0])
     args.report.parent.mkdir(parents=True, exist_ok=True)
     args.report.write_text(json.dumps(summary, indent=2)+'\n', encoding='utf-8')

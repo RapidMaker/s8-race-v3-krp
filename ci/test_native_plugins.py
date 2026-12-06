@@ -123,6 +123,7 @@ def main():
               'shipped_dlls_loaded': True, 'throttle_and_bypass_detection': True,
               'five_lap_resets_pause_depletion_duplicates': True,
               'physical_wheel_tested': False, 'krp_gameplay_tested': False}
+    args.report.parent.mkdir(parents=True, exist_ok=True)
     args.report.write_text(json.dumps(report, indent=2)+'\n', encoding='utf-8')
     print(json.dumps(report, indent=2))
 
