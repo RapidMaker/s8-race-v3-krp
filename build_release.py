@@ -6,7 +6,7 @@ from pathlib import Path
 import zipfile
 
 ROOT = Path(__file__).resolve().parent
-VERSION = 'v1.0.0'
+VERSION = 'v1.0.1'
 TOP_FILES = (
     'README.md', 'README_PL.md', 'TRACK_INSTALL.md', 'START_DLA_AGENTA.md',
     'START_DLA_CODEXA.md', 'AGENTS.md', 'NOTICE.md', 'CHANGELOG.md',
@@ -27,7 +27,7 @@ def inventory():
     files = {name: (ROOT/name).read_bytes() for name in TOP_FILES}
     # Inventory from the curated publication package; reject runtime/private output.
     forbidden = ('__pycache__', '.s8-backups', 'generated-mods')
-    for folder in ('track', 'sodi', 'docs'):
+    for folder in ('track', 'sodi', 'docs', 'ci'):
         for path in sorted((ROOT/folder).rglob('*')):
             if not path.is_file():
                 continue

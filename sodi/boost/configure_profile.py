@@ -14,8 +14,9 @@ UUID = '5294c971-464d-4c94-9582-225461836d83'
 
 def game_running():
     if sys.platform == 'win32':
-        result = subprocess.run(['tasklist','/FI','IMAGENAME eq kart.exe','/FO','CSV','/NH'], capture_output=True,text=True,check=True)
-        return '"kart.exe"' in result.stdout.lower()
+        result = subprocess.run(['tasklist','/FI','IMAGENAME eq kart.exe','/FO','CSV','/NH'], capture_output=True,check=True)
+        # tasklist uses a localized Windows/OEM code page, not necessarily UTF-8.
+        return b'"kart.exe"' in result.stdout.lower()
     result = subprocess.run(['pgrep','-x','kart.exe'],capture_output=True)
     if result.returncode not in (0,1):raise RuntimeError('Nie mozna sprawdzic procesu KRP')
     return result.returncode == 0

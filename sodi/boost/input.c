@@ -5,7 +5,7 @@ int _fltused=0;
 static HMODULE self;
 static int mode,throttle_key=0x57,alternate_key=0x26,boost_key=0xa1,pad_index,pad_button=0x200;
 static S8Wheel wheel;
-static int wheel_axis=2,wheel_invert,wheel_button=13;
+static int wheel_axis=2,wheel_invert,wheel_button=0;
 static DWORD wheel_product=0x0004346e;
 static U64 wheel_retry;
 typedef struct {WORD buttons;BYTE left,right;short lx,ly,rx,ry;} Pad;
@@ -18,20 +18,20 @@ static int calibration_key_down;
 BOOL DllMain(HMODULE h,DWORD reason,void *reserved) {(void)reserved;if(reason==1)self=h;return 1;}
 EXP int Version(void) {return 3;}
 EXP int Startup(void) {
-    char path[512],source[32];HMODULE pad;
-    ini_path(self,path);
-    GetPrivateProfileStringA("input","source","keyboard",source,32,path);
-    mode=streq(source,"dinput")?2:streq(source,"xinput")?1:streq(source,"keyboard")?0:-1;
-    throttle_key=(int)GetPrivateProfileIntA("input","throttle_key",0x57,path);
-    alternate_key=(int)GetPrivateProfileIntA("input","alternate_key",0x26,path);
-    boost_key=(int)GetPrivateProfileIntA("input","boost_key",0xa1,path);
-    pad_index=(int)GetPrivateProfileIntA("input","pad_index",0,path);
-    pad_button=(int)GetPrivateProfileIntA("input","pad_boost_mask",0x200,path);
-    wheel_axis=(int)GetPrivateProfileIntA("input","wheel_axis",2,path);
-    wheel_invert=(int)GetPrivateProfileIntA("input","wheel_invert",0,path);
-    wheel_button=(int)GetPrivateProfileIntA("input","wheel_button",13,path);
-    wheel_product=((GetPrivateProfileIntA("input","wheel_product_id",4,path)&65535u)<<16)
-                 |(GetPrivateProfileIntA("input","wheel_vendor_id",13422,path)&65535u);
+    WCHAR path[512],source[32];HMODULE pad;
+    if(!sibling_path(self,path,512,L"s8_boost.ini")){mode=-1;return 0;}
+    GetPrivateProfileStringW(L"input",L"source",L"keyboard",source,32,path);
+    mode=weq(source,L"dinput")?2:weq(source,L"xinput")?1:weq(source,L"keyboard")?0:-1;
+    throttle_key=(int)GetPrivateProfileIntW(L"input",L"throttle_key",0x57,path);
+    alternate_key=(int)GetPrivateProfileIntW(L"input",L"alternate_key",0x26,path);
+    boost_key=(int)GetPrivateProfileIntW(L"input",L"boost_key",0xa1,path);
+    pad_index=(int)GetPrivateProfileIntW(L"input",L"pad_index",0,path);
+    pad_button=(int)GetPrivateProfileIntW(L"input",L"pad_boost_mask",0x200,path);
+    wheel_axis=(int)GetPrivateProfileIntW(L"input",L"wheel_axis",2,path);
+    wheel_invert=(int)GetPrivateProfileIntW(L"input",L"wheel_invert",0,path);
+    wheel_button=(int)GetPrivateProfileIntW(L"input",L"wheel_button",0,path);
+    wheel_product=((GetPrivateProfileIntW(L"input",L"wheel_product_id",4,path)&65535u)<<16)
+                 |(GetPrivateProfileIntW(L"input",L"wheel_vendor_id",13422,path)&65535u);
     if(mode==1) {
         pad=LoadLibraryA("xinput1_4.dll");if(!pad)pad=LoadLibraryA("xinput1_3.dll");
         if(!pad)pad=LoadLibraryA("xinput9_1_0.dll");
@@ -39,6 +39,8 @@ EXP int Startup(void) {
     }
     return 0;
 }
+/* Read-only diagnostics: verifies INI loading without a physical wheel attached. */
+EXP void S8InputConfig(int *source,int *axis,int *button) {*source=mode;*axis=wheel_axis;*button=wheel_button;}
 EXP void Shutdown(void) {s8_wheel_close(&wheel);}
 EXP void Reset(void) {if(calibration_end>GetTickCount64())calibration_begin=GetTickCount64()+1500;}
 EXP int GetNumControllers(void) {return 1;}

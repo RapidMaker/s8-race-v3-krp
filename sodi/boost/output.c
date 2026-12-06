@@ -10,10 +10,10 @@ static float rpm, expected, raw_input, mismatch_seconds;
 static int input_ok, matched;
 static SPluginQuad_t quads[20];
 static HMODULE self;
-static char status_path[512];
+static WCHAR status_path[512];
 static U64 status_tick;
 static float actual;
-API HANDLE CreateFileA(const char*,DWORD,DWORD,void*,DWORD,DWORD,HANDLE);
+API HANDLE CreateFileW(const WCHAR*,DWORD,DWORD,void*,DWORD,DWORD,HANDLE);
 API BOOL WriteFile(HANDLE,const void*,DWORD,DWORD*,void*);
 API BOOL CloseHandle(HANDLE);
 static char *number(char *p, U64 n) {
@@ -39,7 +39,7 @@ static void diagnostics(int force) {
     strcopy(buf,"process_id,tick_ms,selected,running,input_valid,button,active,binding,raw_permille,expected_permille,actual_permille,remaining_ms,rpm,lap_plus_one\n");
     p=buf;while(*p)p++;
     for(i=0;i<14;i++){p=number(p,values[i]);*p++=i==13?'\n':',';}
-    f=CreateFileA(status_path,0x40000000,3,0,2,0x80,0);
+    f=CreateFileW(status_path,0x40000000,3,0,2,0x80,0);
     if(f!=(HANDLE)(long long)-1){WriteFile(f,buf,(DWORD)(p-buf),&written,0);CloseHandle(f);}
 }
 
@@ -48,10 +48,8 @@ EXP char *GetModID(void) {return "krp";}
 EXP int GetModDataVersion(void) {return 6;}
 EXP int GetInterfaceVersion(void) {return 9;}
 EXP int Startup(char *save_path) {
-    DWORD i,n;(void)save_path;s8_init(&state,0);
-    n=GetModuleFileNameA(self,status_path,480);
-    for(i=n;i>0;i--)if(status_path[i-1]=='\\' || status_path[i-1]=='/')break;
-    strcopy(status_path+i,"s8_boost_status.csv");diagnostics(1);
+    (void)save_path;s8_init(&state,0);
+    sibling_path(self,status_path,512,L"s8_boost_status.csv");diagnostics(1);
     return 0; /* 100 Hz */
 }
 EXP void Shutdown(void) {}

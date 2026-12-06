@@ -5,8 +5,8 @@
   "base_curve_sha256": "2f4985a7d78568ac293a323b6ea06b55124a2e37a102d6429cffcaf406f574d7",
   "boost_curve_sha256": "9c3ab15c94e0e7165a21602f3e8a8f2c99f68fb341fa0705f9e1cbb4304e1770",
   "files": {
-    "bin/s8_boost64.dlo": "a01a118c3b7d8531e42858d8cd1e98543623408903d84569cf8a83413f55c9a0",
-    "bin/s8_boost64.dli": "16bd7491cc4cf1c7531d2f094de1fd1e70ae5b1b2bf300de1e5bdd9727eb40b5",
+    "bin/s8_boost64.dlo": "e70f8ccde16965bde5865ecc2affb51ce97d83d3e49a80222a3fece18082c7d5",
+    "bin/s8_boost64.dli": "959759dd6ab4e07fe8552c2565d1ec009034df268d1f696bfb5d6aa31893e763",
     "s8_boost.ini": "cfb668d720bc11a15c0f92f59022b8774e0a1cdc77d95d234090c9ffc0cb5797",
     "assets/s8_boost/1.tga": "68bd886956ce6dfa916d8825b1d9363b23d77fe064d0a560caf70011d88e986b",
     "assets/s8_boost/label.tga": "d21b5e480f9e10949a87a2913920d50b6e34c5341b14b3046b2c95c247e8136d",

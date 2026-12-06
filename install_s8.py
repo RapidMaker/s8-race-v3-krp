@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Install the S8 track, SODI training kart and MOZA boost from your own KRP assets."""
 import argparse
+import configparser
 from datetime import datetime
 import hashlib
 import importlib.util
@@ -108,7 +109,23 @@ def select_paths(args):
         profile = choose(None, profiles, '--profile-dir')
     if profile.parent.name.lower() != 'profiles':
         raise ValueError('--profile-dir musi wskazywac profil wewnatrz folderu profiles.')
-    mods = args.mods_dir.expanduser().resolve() if args.mods_dir else profile.parent.parent/'mods'
+    configured = configparser.ConfigParser(interpolation=None)
+    core = game/'core.ini'
+    if core.is_file():
+        try:
+            text = core.read_bytes().decode('utf-8-sig')
+        except UnicodeDecodeError:
+            text = core.read_bytes().decode('mbcs' if sys.platform == 'win32' else 'latin-1')
+        configured.read_string(text)
+    external = configured.get('mods', 'folder', fallback='').strip().strip('"')
+    if args.mods_dir:
+        mods = args.mods_dir.expanduser().resolve()
+    elif external:
+        mods = Path(os.path.expandvars(external)).expanduser()
+        # Relative paths in KRP configuration are relative to the game directory.
+        mods = (mods if mods.is_absolute() else game/mods).resolve()
+    else:
+        mods = profile.parent.parent/'mods'
     for name in ('karts.pkz', 'engines.pkz', 'chassis.pkz', 'tyres.pkz', 'bodyworks.pkz', 'driver.pkz'):
         if not (game/name).is_file():
             raise ValueError('Brak wymaganych zasobow wlasnej gry: '+str(game/name))
@@ -257,6 +274,9 @@ def main():
 
 
 if __name__ == '__main__':
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, 'reconfigure'):
+            stream.reconfigure(encoding='utf-8', errors='backslashreplace')
     try:
         main()
     except (OSError, ValueError, RuntimeError, AssertionError) as exc:
